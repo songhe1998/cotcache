@@ -1,0 +1,22 @@
+{
+  "analytic_seconds_per_prompt": 5.20654150390625,
+  "core_precast_passed": true,
+  "core_worst_rel_fro": 5.233152364780835e-07,
+  "estimand_class_worst_rel_fro": 0.01112743653357029,
+  "expected_envelope_scale": "2e-2 (23 reverse seams; sqrt-depth scaling from cc-v2's 63 seams)",
+  "g1_bitwise": true,
+  "gate": "E3_deltanet_port",
+  "gate_asserted": true,
+  "gate_passed": true,
+  "geometry": {
+    "blocks": 24,
+    "conv_kernel": 4,
+    "d_ff": 5632,
+    "d_model": 2048,
+    "head_dim": 128,
+    "heads": 16
+  },
+  "reference_seconds_per_prompt_extrapolated": 15.132821411132811,
+  "row_envelope_passed": true,
+  "row_envelope_worst_rel_fro": 0.00897001102566719
+}

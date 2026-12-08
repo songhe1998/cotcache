@@ -1,0 +1,51 @@
+{
+ "peak_tflops": 556.0,
+ "rows": [
+  {
+   "achieved_tflops": 93.0644585544504,
+   "config": "official-default",
+   "median_seconds": 336.05655201897025,
+   "model": "Qwen/Qwen3.6-27B",
+   "n_prompts": 3,
+   "peak_allocated_gib": 92.24432325363159,
+   "per_prompt_flops": 3.127492105732096e+16,
+   "per_prompt_pflops": 31.27492105732096,
+   "roofline_fraction": 0.16738211970224892,
+   "speedup_vs_official_default": 1.0
+  },
+  {
+   "achieved_tflops": 93.72041300997473,
+   "config": "official-no-tax",
+   "median_seconds": 333.70447326125577,
+   "model": "Qwen/Qwen3.6-27B",
+   "n_prompts": 3,
+   "peak_allocated_gib": 98.39706230163574,
+   "per_prompt_flops": 3.127492105732096e+16,
+   "per_prompt_pflops": 31.27492105732096,
+   "roofline_fraction": 0.16856189390283224,
+   "speedup_vs_official_default": 1.0070483884579906
+  },
+  {
+   "achieved_tflops": 384.4800465756731,
+   "config": "fullfast",
+   "median_seconds": 81.85102101275697,
+   "model": "Qwen/Qwen3.6-27B",
+   "n_prompts": 3,
+   "peak_allocated_gib": 102.5809588432312,
+   "per_prompt_flops": 3.14700843712512e+16,
+   "per_prompt_pflops": 31.4700843712512,
+   "roofline_fraction": 0.6915108751361027,
+   "speedup_vs_official_default": 4.105709957687563
+  },
+  {
+   "config": "exact-compile-8",
+   "median_seconds": 104.38,
+   "model": "Qwen/Qwen3.6-27B",
+   "n_prompts": 3,
+   "note": "strongest estimator-preserving replay (B=8 taped + compile, no tax); corpus N=25 median 111.27"
+  }
+ ],
+ "source_logs": [
+  "ladder_20033549.log"
+ ]
+}

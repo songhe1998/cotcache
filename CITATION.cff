@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "CotCache: structured fixed-primal pullbacks for many-VJP analysis of recurrent language models"
+type: software
+authors:
+  - family-names: "Wang"
+    given-names: "Songhe"
+    affiliation: "Pennsylvania State University"
+  - family-names: "Miller"
+    given-names: "David J."
+    affiliation: "Pennsylvania State University"
+license: MIT
+repository-code: "https://github.com/<your-account>/cotcache"
+preferred-citation:
+  type: conference-paper
+  title: "Cotangent Caching: Fast and Certified Many-Cotangent Differentiation for Recurrent Language Models"
+  authors:
+    - family-names: "Wang"
+      given-names: "Songhe"
+      affiliation: "Pennsylvania State University"
+    - family-names: "Miller"
+      given-names: "David J."
+      affiliation: "Pennsylvania State University"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)"
+  year: 2027

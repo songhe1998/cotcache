@@ -1,0 +1,229 @@
+{
+ "results": [
+  {
+   "file": "adjoint_t0_b10.pt",
+   "shape": [
+    64,
+    128,
+    5120
+   ],
+   "ranks": {
+    "r90": {
+     "median": 21,
+     "p90": 26,
+     "max": 30
+    },
+    "r99": {
+     "median": 71,
+     "p90": 76,
+     "max": 81
+    },
+    "r999": {
+     "median": 99,
+     "p90": 102,
+     "max": 104
+    }
+   },
+   "median_top1_energy_share": 0.41999056935310364
+  },
+  {
+   "file": "adjoint_t0_b25.pt",
+   "shape": [
+    64,
+    128,
+    5120
+   ],
+   "ranks": {
+    "r90": {
+     "median": 44,
+     "p90": 51,
+     "max": 57
+    },
+    "r99": {
+     "median": 92,
+     "p90": 94,
+     "max": 96
+    },
+    "r999": {
+     "median": 106,
+     "p90": 107,
+     "max": 107
+    }
+   },
+   "median_top1_energy_share": 0.21735511720180511
+  },
+  {
+   "file": "adjoint_t0_b45.pt",
+   "shape": [
+    64,
+    128,
+    5120
+   ],
+   "ranks": {
+    "r90": {
+     "median": 26,
+     "p90": 39,
+     "max": 47
+    },
+    "r99": {
+     "median": 85,
+     "p90": 90,
+     "max": 94
+    },
+    "r999": {
+     "median": 105,
+     "p90": 107,
+     "max": 108
+    }
+   },
+   "median_top1_energy_share": 0.5066757798194885
+  },
+  {
+   "file": "adjoint_t0_b60.pt",
+   "shape": [
+    64,
+    128,
+    5120
+   ],
+   "ranks": {
+    "r90": {
+     "median": 12,
+     "p90": 13,
+     "max": 15
+    },
+    "r99": {
+     "median": 67,
+     "p90": 69,
+     "max": 70
+    },
+    "r999": {
+     "median": 98,
+     "p90": 98,
+     "max": 99
+    }
+   },
+   "median_top1_energy_share": 0.6004644632339478
+  },
+  {
+   "file": "adjoint_t40_b10.pt",
+   "shape": [
+    64,
+    128,
+    5120
+   ],
+   "ranks": {
+    "r90": {
+     "median": 22,
+     "p90": 27,
+     "max": 32
+    },
+    "r99": {
+     "median": 72,
+     "p90": 77,
+     "max": 82
+    },
+    "r999": {
+     "median": 100,
+     "p90": 102,
+     "max": 104
+    }
+   },
+   "median_top1_energy_share": 0.4376048445701599
+  },
+  {
+   "file": "adjoint_t40_b25.pt",
+   "shape": [
+    64,
+    128,
+    5120
+   ],
+   "ranks": {
+    "r90": {
+     "median": 45,
+     "p90": 53,
+     "max": 57
+    },
+    "r99": {
+     "median": 92,
+     "p90": 94,
+     "max": 95
+    },
+    "r999": {
+     "median": 106,
+     "p90": 107,
+     "max": 107
+    }
+   },
+   "median_top1_energy_share": 0.2000676393508911
+  },
+  {
+   "file": "adjoint_t40_b45.pt",
+   "shape": [
+    64,
+    128,
+    5120
+   ],
+   "ranks": {
+    "r90": {
+     "median": 28,
+     "p90": 41,
+     "max": 44
+    },
+    "r99": {
+     "median": 85,
+     "p90": 91,
+     "max": 92
+    },
+    "r999": {
+     "median": 106,
+     "p90": 107,
+     "max": 108
+    }
+   },
+   "median_top1_energy_share": 0.49282437562942505
+  },
+  {
+   "file": "adjoint_t40_b60.pt",
+   "shape": [
+    64,
+    128,
+    5120
+   ],
+   "ranks": {
+    "r90": {
+     "median": 12,
+     "p90": 13,
+     "max": 15
+    },
+    "r99": {
+     "median": 66,
+     "p90": 68,
+     "max": 69
+    },
+    "r999": {
+     "median": 97,
+     "p90": 98,
+     "max": 99
+    }
+   },
+   "median_top1_energy_share": 0.617619514465332
+  }
+ ],
+ "verdict": {
+  "kind": "verdict",
+  "criterion": "payoff >=2.5x iff median r99 <= P/4",
+  "p": 128,
+  "p_over_4": 32.0,
+  "median_r99_across_dumps": [
+   66,
+   67,
+   71,
+   72,
+   85,
+   85,
+   92,
+   92
+  ],
+  "payoff": false
+ }
+}

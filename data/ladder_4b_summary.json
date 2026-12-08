@@ -1,0 +1,36 @@
+{
+ "model": "Qwen/Qwen3.5-4B",
+ "n_prompts": 3,
+ "source_log": "ladder_20033548.log",
+ "note": "extracted from Delta log 2026-07-12; cc-v2 4B e2e=20.49s from a2_20046460",
+ "rows": [
+  {
+   "config": "official-default",
+   "median_seconds": 76.02
+  },
+  {
+   "config": "official-no-tax",
+   "median_seconds": 73.62
+  },
+  {
+   "config": "dim-batch-16",
+   "median_seconds": 45.64
+  },
+  {
+   "config": "dim-batch-32",
+   "median_seconds": 40.27
+  },
+  {
+   "config": "fla-backward",
+   "median_seconds": 18.56
+  },
+  {
+   "config": "compile",
+   "median_seconds": 22.04
+  },
+  {
+   "config": "fullfast",
+   "median_seconds": 6.4
+  }
+ ]
+}

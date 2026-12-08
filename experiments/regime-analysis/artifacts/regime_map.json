@@ -1,0 +1,696 @@
+{
+  "active_positions": "P=max(1,T-17), corresponding to positions 16..T-2",
+  "baseline_27b": {
+    "batches": 214,
+    "cache_floor_seconds": 49.5491234772846,
+    "cache_flops": 2.754931265337024e+16,
+    "ceiling": 1.142318313607774,
+    "geometry": {
+      "B": 24,
+      "C": 5120,
+      "L": 64,
+      "L_attn": 16,
+      "L_linear": 47,
+      "T": 128,
+      "attn_head_dim": 256,
+      "attn_heads": 24,
+      "attn_kv_heads": 4,
+      "attn_rotary_dim": 64,
+      "conv_kernel": 4,
+      "d_ff": 17408,
+      "d_k": 128,
+      "d_model": 5120,
+      "d_v": 384,
+      "heads": 16,
+      "name": "Qwen3.6-27B hybrid",
+      "public_checkpoint": true,
+      "source": "a2_20137929.log counter geometry; Qwen/Qwen3.6-27B config"
+    },
+    "replay_floor_seconds": 56.600871171315106,
+    "replay_flops": 3.14700843712512e+16,
+    "saving_flops": 3920771717880960.0,
+    "saving_fraction": 0.12458726426112458,
+    "saving_percent": 12.458726426112458,
+    "stages": {
+      "accumulation": 286433280.0,
+      "attention": 1965160591324160.0,
+      "cache_core": 229778205759360.03,
+      "cache_core_apply": 211370826802172.44,
+      "cache_core_build": 18407378957187.605,
+      "linear_shell": 6198558955617280.0,
+      "mlp": 1.915581461423616e+16,
+      "replay_core": 4150549923640320.0
+    }
+  },
+  "closed_form_saving": "(ceil(C/B)-1)*trajectory_coefficient*L_linear*T*heads*d_k*d_v",
+  "coefficients": {
+    "marginal_apply": 8.72581660531922,
+    "trajectory": 3890.65703542258,
+    "trajectory_calibration_flops": 18407378957187.605
+  },
+  "conclusions": {
+    "configuration": "fla-hub/gla-1.3B-100B, pure linear, B=32",
+    "deltanet_loss_cause": "implementation efficiency, not structural FLOPs",
+    "longer_context_helps": false,
+    "realistic_above_1_5x": true
+  },
+  "delta_timing_diagnosis": {
+    "flop_proportional_build_seconds": 0.02601813983551997,
+    "flop_proportional_marginal_seconds": 5.17398186016448,
+    "implementation_gap_percent_of_target": 68.03790687070656,
+    "implementation_gap_seconds": 2.1054601447749306,
+    "matched_efficiency_cache_target_seconds": 3.0945398552250696,
+    "measured_cache_seconds": 5.2,
+    "measured_replay_seconds": 4.07,
+    "measured_speedup": 0.7826923076923077,
+    "model_ceiling": 1.3152197710841842,
+    "modeled_build_fraction_of_cache_flops": 0.005003488429907686,
+    "reduction_needed_to_beat_replay_percent": 21.73076923076923
+  },
+  "geometries": [
+    {
+      "B": 24,
+      "C": 5120,
+      "L": 64,
+      "L_attn": 16,
+      "L_linear": 47,
+      "T": 128,
+      "attn_head_dim": 256,
+      "attn_heads": 24,
+      "attn_kv_heads": 4,
+      "attn_rotary_dim": 64,
+      "conv_kernel": 4,
+      "d_ff": 17408,
+      "d_k": 128,
+      "d_model": 5120,
+      "d_v": 384,
+      "heads": 16,
+      "name": "Qwen3.6-27B hybrid",
+      "public_checkpoint": true,
+      "source": "a2_20137929.log counter geometry; Qwen/Qwen3.6-27B config"
+    },
+    {
+      "B": 16,
+      "C": 2560,
+      "L": 32,
+      "L_attn": 8,
+      "L_linear": 24,
+      "T": 128,
+      "attn_head_dim": 256,
+      "attn_heads": 16,
+      "attn_kv_heads": 4,
+      "attn_rotary_dim": 64,
+      "conv_kernel": 4,
+      "d_ff": 9216,
+      "d_k": 128,
+      "d_model": 2560,
+      "d_v": 256,
+      "heads": 16,
+      "name": "Qwen3.5-4B hybrid",
+      "public_checkpoint": true,
+      "source": "4B run logs + Qwen/Qwen3.5-4B config; d_ff=9216 from MLP weight logs"
+    },
+    {
+      "B": 32,
+      "C": 2048,
+      "L": 24,
+      "L_attn": 0,
+      "L_linear": 23,
+      "T": 128,
+      "attn_head_dim": 0,
+      "attn_heads": 0,
+      "attn_kv_heads": 0,
+      "attn_rotary_dim": 64,
+      "conv_kernel": 4,
+      "d_ff": 5632,
+      "d_k": 128,
+      "d_model": 2048,
+      "d_v": 128,
+      "heads": 16,
+      "name": "DeltaNet-1.3B",
+      "public_checkpoint": true,
+      "source": "prototypes/deltanet-port/port_20046720.log geometry record"
+    },
+    {
+      "B": 32,
+      "C": 2048,
+      "L": 24,
+      "L_attn": 0,
+      "L_linear": 23,
+      "T": 128,
+      "attn_head_dim": 0,
+      "attn_heads": 0,
+      "attn_kv_heads": 0,
+      "attn_rotary_dim": 64,
+      "conv_kernel": 4,
+      "d_ff": 5632,
+      "d_k": 256,
+      "d_model": 2048,
+      "d_v": 512,
+      "heads": 4,
+      "name": "GLA-1.3B",
+      "public_checkpoint": true,
+      "source": "prototypes/gla-port/artifacts/port_report.json geometry record"
+    }
+  ],
+  "money_table": [
+    {
+      "T": 128,
+      "axis": "T",
+      "batches": 64,
+      "cache_pflop": 0.5724367808975193,
+      "ceiling": 1.6609120817344103,
+      "checkpoint": "GLA-1.3B",
+      "rank": 1,
+      "replay_pflop": 0.9507671654218433,
+      "saving_percent": 39.792117174814685,
+      "value": 128
+    },
+    {
+      "T": 512,
+      "axis": "T",
+      "batches": 64,
+      "cache_pflop": 2.537235340411837,
+      "ceiling": 1.5964450809878983,
+      "checkpoint": "GLA-1.3B",
+      "rank": 2,
+      "replay_pflop": 4.050556878509133,
+      "saving_percent": 37.36082675758639,
+      "value": 512
+    },
+    {
+      "T": 2048,
+      "axis": "T",
+      "batches": 64,
+      "cache_pflop": 10.396429578469109,
+      "ceiling": 1.5822466363765377,
+      "checkpoint": "GLA-1.3B",
+      "rank": 3,
+      "replay_pflop": 16.44971573085829,
+      "saving_percent": 36.79872802320666,
+      "value": 2048
+    },
+    {
+      "T": 128,
+      "axis": "T",
+      "batches": 160,
+      "cache_pflop": 2.08339616648441,
+      "ceiling": 1.478232780630555,
+      "checkpoint": "Qwen3.5-4B hybrid",
+      "rank": 4,
+      "replay_pflop": 3.079744508337288,
+      "saving_percent": 32.35165576740627,
+      "value": 128
+    },
+    {
+      "T": 512,
+      "axis": "T",
+      "batches": 160,
+      "cache_pflop": 9.3989194337162,
+      "ceiling": 1.4240267613226836,
+      "checkpoint": "Qwen3.5-4B hybrid",
+      "rank": 5,
+      "replay_pflop": 13.384312801127711,
+      "saving_percent": 29.7766006116931,
+      "value": 512
+    },
+    {
+      "T": 2048,
+      "axis": "T",
+      "batches": 160,
+      "cache_pflop": 40.64303253556496,
+      "ceiling": 1.392233858428164,
+      "checkpoint": "Qwen3.5-4B hybrid",
+      "rank": 6,
+      "replay_pflop": 56.58460600521101,
+      "saving_percent": 28.17298660377339,
+      "value": 2048
+    },
+    {
+      "T": 128,
+      "axis": "T",
+      "batches": 64,
+      "cache_pflop": 0.6001057345214637,
+      "ceiling": 1.3152197710841842,
+      "checkpoint": "DeltaNet-1.3B",
+      "rank": 7,
+      "replay_pflop": 0.7892709267836256,
+      "saving_percent": 23.967079724199778,
+      "value": 128
+    },
+    {
+      "T": 512,
+      "axis": "T",
+      "batches": 64,
+      "cache_pflop": 2.6682947812213427,
+      "ceiling": 1.283574653885245,
+      "checkpoint": "DeltaNet-1.3B",
+      "rank": 8,
+      "replay_pflop": 3.4249555502699907,
+      "saving_percent": 22.092571945612555,
+      "value": 512
+    },
+    {
+      "T": 2048,
+      "axis": "T",
+      "batches": 64,
+      "cache_pflop": 10.941050968020859,
+      "ceiling": 1.2766318414054592,
+      "checkpoint": "DeltaNet-1.3B",
+      "rank": 9,
+      "replay_pflop": 13.96769404421545,
+      "saving_percent": 21.668881539168876,
+      "value": 2048
+    },
+    {
+      "T": 128,
+      "axis": "T",
+      "batches": 214,
+      "cache_pflop": 27.54931265337024,
+      "ceiling": 1.142318313607774,
+      "checkpoint": "Qwen3.6-27B hybrid",
+      "rank": 10,
+      "replay_pflop": 31.4700843712512,
+      "saving_percent": 12.458726426112458,
+      "value": 128
+    },
+    {
+      "T": 512,
+      "axis": "T",
+      "batches": 214,
+      "cache_pflop": 123.51477552926976,
+      "ceiling": 1.1269733665816148,
+      "checkpoint": "Qwen3.6-27B hybrid",
+      "rank": 11,
+      "replay_pflop": 139.1978624007936,
+      "saving_percent": 11.266758412113681,
+      "value": 512
+    },
+    {
+      "T": 2048,
+      "axis": "T",
+      "batches": 214,
+      "cache_pflop": 519.2687472303975,
+      "ceiling": 1.1208090181061123,
+      "checkpoint": "Qwen3.6-27B hybrid",
+      "rank": 12,
+      "replay_pflop": 582.0010947164928,
+      "saving_percent": 10.778733589264784,
+      "value": 2048
+    }
+  ],
+  "peak_tflops": 556.0,
+  "question": "where does the cotangent cache's structural advantage get big?",
+  "schema": 1,
+  "sweeps": {
+    "context_hybrid": [
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.142318313607774,
+        "replay_pflop": 31.4700843712512,
+        "saving_percent": 12.458726426112458,
+        "value": 128
+      },
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 59.40566560980864,
+        "ceiling": 1.1319999255166528,
+        "replay_pflop": 67.24720904557056,
+        "saving_percent": 11.66077157261358,
+        "value": 256
+      },
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 123.51477552926976,
+        "ceiling": 1.1269733665816148,
+        "replay_pflop": 139.1978624007936,
+        "saving_percent": 11.266758412113681,
+        "value": 512
+      },
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 253.31861139452928,
+        "ceiling": 1.123821039324255,
+        "replay_pflop": 284.68478513757697,
+        "saving_percent": 11.017860939737135,
+        "value": 1024
+      },
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 519.2687472303975,
+        "ceiling": 1.1208090181061123,
+        "replay_pflop": 582.0010947164928,
+        "saving_percent": 10.778733589264784,
+        "value": 2048
+      }
+    ],
+    "context_pure_linear": [
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 27.772522159536,
+        "ceiling": 1.189233894036265,
+        "replay_pflop": 33.02802467499345,
+        "saving_percent": 15.912251995610747,
+        "value": 128
+      },
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 59.75080439190912,
+        "ceiling": 1.175914033926181,
+        "replay_pflop": 70.26180942282403,
+        "saving_percent": 14.959769919475614,
+        "value": 256
+      },
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 123.70736885665536,
+        "ceiling": 1.1699333698236591,
+        "replay_pflop": 144.7293789184852,
+        "saving_percent": 14.525046828031984,
+        "value": 512
+      },
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 251.62049778614784,
+        "ceiling": 1.167092985243964,
+        "replay_pflop": 293.6645179098075,
+        "saving_percent": 14.317024209432251,
+        "value": 1024
+      },
+      {
+        "axis": "T",
+        "batches": 214,
+        "cache_pflop": 507.4467556451328,
+        "ceiling": 1.165708104962491,
+        "replay_pflop": 591.534795892452,
+        "saving_percent": 14.215231433757868,
+        "value": 2048
+      }
+    ],
+    "cotangents": [
+      {
+        "axis": "C",
+        "batches": 22,
+        "cache_pflop": 2.771498164188445,
+        "ceiling": 1.1394750907995392,
+        "replay_pflop": 3.1580531222893846,
+        "saving_percent": 12.240293089836062,
+        "value": 512
+      },
+      {
+        "axis": "C",
+        "batches": 43,
+        "cache_pflop": 5.524588662986422,
+        "ceiling": 1.1399398151362026,
+        "replay_pflop": 6.297698579188302,
+        "saving_percent": 12.276070480043911,
+        "value": 1024
+      },
+      {
+        "axis": "C",
+        "batches": 86,
+        "cache_pflop": 11.030769660582376,
+        "ceiling": 1.1418420708168737,
+        "replay_pflop": 12.595396871943324,
+        "saving_percent": 12.422214458729826,
+        "value": 2048
+      },
+      {
+        "axis": "C",
+        "batches": 214,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.142318313607774,
+        "replay_pflop": 31.4700843712512,
+        "saving_percent": 12.458726426112458,
+        "value": 5120
+      }
+    ],
+    "d_ff_over_d_model": [
+      {
+        "axis": "d_ff_over_d_model",
+        "batches": 214,
+        "cache_pflop": 11.21209328039616,
+        "ceiling": 1.349691321667494,
+        "replay_pflop": 15.13286499827712,
+        "saving_percent": 25.90898496964944,
+        "value": 0.5
+      },
+      {
+        "axis": "d_ff_over_d_model",
+        "batches": 214,
+        "cache_pflop": 14.02885524125376,
+        "ceiling": 1.2794790915192706,
+        "replay_pflop": 17.94962695913472,
+        "saving_percent": 21.843193325450397,
+        "value": 1.0
+      },
+      {
+        "axis": "d_ff_over_d_model",
+        "batches": 214,
+        "cache_pflop": 19.66237916296896,
+        "ceiling": 1.199404745752494,
+        "replay_pflop": 23.58315088084992,
+        "saving_percent": 16.62530905089837,
+        "value": 2.0
+      },
+      {
+        "axis": "d_ff_over_d_model",
+        "batches": 214,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.142318313607774,
+        "replay_pflop": 31.4700843712512,
+        "saving_percent": 12.458726426112458,
+        "value": 3.4
+      },
+      {
+        "axis": "d_ff_over_d_model",
+        "batches": 214,
+        "cache_pflop": 30.92942700639936,
+        "ceiling": 1.1267650938722449,
+        "replay_pflop": 34.85019872428032,
+        "saving_percent": 11.250356845596228,
+        "value": 4.0
+      },
+      {
+        "axis": "d_ff_over_d_model",
+        "batches": 214,
+        "cache_pflop": 42.19647484982976,
+        "ceiling": 1.0929170441804519,
+        "replay_pflop": 46.11724656771072,
+        "saving_percent": 8.501747198034396,
+        "value": 6.0
+      },
+      {
+        "axis": "d_ff_over_d_model",
+        "batches": 214,
+        "cache_pflop": 53.46352269326016,
+        "ceiling": 1.0733354541633155,
+        "replay_pflop": 57.38429441114112,
+        "saving_percent": 6.83248222900471,
+        "value": 8.0
+      }
+    ],
+    "d_state_scale": [
+      {
+        "axis": "d_state_scale",
+        "batches": 214,
+        "cache_pflop": 24.89746228941408,
+        "ceiling": 1.0787383804884403,
+        "replay_pflop": 26.85784814835456,
+        "saving_percent": 7.299117368271302,
+        "value": 0.5
+      },
+      {
+        "axis": "d_state_scale",
+        "batches": 214,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.142318313607774,
+        "replay_pflop": 31.4700843712512,
+        "saving_percent": 12.458726426112458,
+        "value": 1.0
+      },
+      {
+        "axis": "d_state_scale",
+        "batches": 214,
+        "cache_pflop": 32.85301338128256,
+        "ceiling": 1.2386856677271956,
+        "replay_pflop": 40.69455681704448,
+        "saving_percent": 19.269268543741884,
+        "value": 2.0
+      },
+      {
+        "axis": "d_state_scale",
+        "batches": 214,
+        "cache_pflop": 43.4604148371072,
+        "ceiling": 1.3608591158254055,
+        "replay_pflop": 59.14350170863104,
+        "saving_percent": 26.517007648255543,
+        "value": 4.0
+      }
+    ],
+    "dim_batch": [
+      {
+        "axis": "B",
+        "batches": 640,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.4269549408233217,
+        "replay_pflop": 39.31162780701312,
+        "saving_percent": 29.92070237179165,
+        "value": 8
+      },
+      {
+        "axis": "B",
+        "batches": 320,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.213143389863286,
+        "replay_pflop": 33.42126654071309,
+        "saving_percent": 17.56951335219375,
+        "value": 16
+      },
+      {
+        "axis": "B",
+        "batches": 214,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.142318313607774,
+        "replay_pflop": 31.4700843712512,
+        "saving_percent": 12.458726426112458,
+        "value": 24
+      },
+      {
+        "axis": "B",
+        "batches": 160,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.1062376143832677,
+        "replay_pflop": 30.476085907563068,
+        "saving_percent": 9.603507691473295,
+        "value": 32
+      },
+      {
+        "axis": "B",
+        "batches": 107,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.070825076255512,
+        "replay_pflop": 29.500494822832128,
+        "saving_percent": 6.614065903571746,
+        "value": 48
+      },
+      {
+        "axis": "B",
+        "batches": 80,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.0527847266432588,
+        "replay_pflop": 29.00349559098806,
+        "saving_percent": 5.013819568940726,
+        "value": 64
+      }
+    ],
+    "linear_block_share": [
+      {
+        "axis": "linear_block_share",
+        "batches": 214,
+        "cache_pflop": 26.89363472900832,
+        "ceiling": 1.0,
+        "replay_pflop": 26.89363472900832,
+        "saving_percent": 0.0,
+        "value": 0.0
+      },
+      {
+        "axis": "linear_block_share",
+        "batches": 214,
+        "cache_pflop": 27.11684423517408,
+        "ceiling": 1.049221464931571,
+        "replay_pflop": 28.451575032750576,
+        "saving_percent": 4.691236938693513,
+        "value": 0.25
+      },
+      {
+        "axis": "linear_block_share",
+        "batches": 214,
+        "cache_pflop": 27.34005374133984,
+        "ceiling": 1.0976392226733849,
+        "replay_pflop": 30.009515336492832,
+        "saving_percent": 8.895383898142516,
+        "value": 0.5
+      },
+      {
+        "axis": "linear_block_share",
+        "batches": 214,
+        "cache_pflop": 27.54931265337024,
+        "ceiling": 1.142318313607774,
+        "replay_pflop": 31.4700843712512,
+        "saving_percent": 12.458726426112458,
+        "value": 0.75
+      },
+      {
+        "axis": "linear_block_share",
+        "batches": 214,
+        "cache_pflop": 27.772522159536,
+        "ceiling": 1.189233894036265,
+        "replay_pflop": 33.02802467499345,
+        "saving_percent": 15.912251995610747,
+        "value": 1.0
+      }
+    ]
+  },
+  "validation": [
+    {
+      "case": "27B replay total",
+      "measured_pflop": 31.4700843712512,
+      "model_pflop": 31.4700843712512,
+      "passed": true,
+      "relative_error_percent": 0.0
+    },
+    {
+      "case": "27B cache total",
+      "measured_pflop": 27.54931265337024,
+      "model_pflop": 27.54931265337024,
+      "passed": true,
+      "relative_error_percent": 0.0
+    },
+    {
+      "case": "27B cache mlp",
+      "measured_pflop": 19.15581461423616,
+      "model_pflop": 19.15581461423616,
+      "passed": true,
+      "relative_error_percent": 0.0
+    },
+    {
+      "case": "27B cache linear_shell",
+      "measured_pflop": 6.19855895561728,
+      "model_pflop": 6.19855895561728,
+      "passed": true,
+      "relative_error_percent": 0.0
+    },
+    {
+      "case": "27B cache attention",
+      "measured_pflop": 1.96516059132416,
+      "model_pflop": 1.96516059132416,
+      "passed": true,
+      "relative_error_percent": 0.0
+    },
+    {
+      "case": "27B cache cache_core",
+      "measured_pflop": 0.22977820575936,
+      "model_pflop": 0.22977820575936003,
+      "passed": true,
+      "relative_error_percent": 1.3600071380454251e-14
+    },
+    {
+      "case": "4B reference counter",
+      "measured_pflop": 2.04,
+      "model_pflop": 2.04680961458176,
+      "passed": true,
+      "relative_error_percent": 0.33380463636078433
+    }
+  ]
+}
